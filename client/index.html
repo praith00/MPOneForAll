@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loop – Connection Tracker (v2)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="card">
+      <div>
+        <h1>Loop</h1>
+        <p class="muted">Personal relationship OS — keep track, schedule, and remember.</p>
+      </div>
+      <div id="themeArea">
+        <label for="themeToggle">Theme</label>
+        <select id="themeToggle">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+    </header>
+
+    <main>
+      <!-- Auth area -->
+      <section class="card" id="authSection">
+        <h2>Authentication</h2>
+        <p class="muted">Register or login to sync data with server (used for collaboration and reminders).</p>
+        <div id="authArea">
+          <input id="email" placeholder="email" />
+          <input id="password" placeholder="password" type="password" />
+          <button id="btnLogin">Login</button>
+          <button id="btnRegister">Register</button>
+        </div>
+      </section>
+
+      <!-- Contacts -->
+      <section class="card" id="contactsSection">
+        <h2>Contacts</h2>
+        <p class="muted">Add, edit, and filter your important connections. Use <strong>Last Contacted</strong> (dd/mm/yyyy) and <strong>Birthday</strong> fields.</p>
+
+        <form id="contactForm" class="form-inline">
+          <input id="c_name" placeholder="Contact name" required />
+          <select id="c_priority">
+            <option value="high">High (weekly)</option>
+            <option value="medium">Medium (monthly)</option>
+            <option value="low">Low (quarterly)</option>
+          </select>
+          <label class="small">Last Contacted</label>
+          <input id="c_last" type="date" />
+          <label class="small">Birthday / Special Date</label>
+          <input id="c_bday" type="date" />
+          <textarea id="c_notes" placeholder="Notes"></textarea>
+          <button type="submit">Add / Save</button>
+        </form>
+
+        <div class="controls">
+          <label>Filter:</label>
+          <select id="filterPriority"><option value="all">All</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+        </div>
+
+        <ul id="contactList"></ul>
+      </section>
+
+      <!-- Gallery -->
+      <section class="card" id="gallerySection">
+        <h2>Gallery</h2>
+        <p class="muted">Photos and media organized by person. Select a contact to view their gallery (sorted per person).</p>
+        <div id="galleryControls">
+          <label for="galleryContact">Choose contact:</label>
+          <select id="galleryContact"><option value="">-- select --</option></select>
+        </div>
+        <div id="galleryGrid"></div>
+      </section>
+
+      <!-- Heatmap & Schedules -->
+      <section class="card" id="calendarSection">
+        <h2>Calendar & Heatmap</h2>
+        <p class="muted">Heatmap shows recent contact frequency (last 28 days). Schedules are explicit planned follow-ups (sorted by date).</p>
+        <div id="heatmap" aria-label="calendar-heatmap"></div>
+
+        <h3>Schedules</h3>
+        <form id="scheduleForm" class="form-inline">
+          <select id="s_contact"></select>
+          <input id="s_datetime" type="datetime-local" />
+          <input id="s_title" placeholder="Title" />
+          <input id="s_notes" placeholder="Notes" />
+          <button type="submit">Schedule</button>
+        </form>
+
+        <ul id="scheduleList"></ul>
+      </section>
+
+      <!-- Sharing -->
+      <section class="card" id="shareSection">
+        <h2>Collaboration / Share</h2>
+        <p class="muted">Invite others to view/edit specific contacts. Use invite token to accept invites.</p>
+        <div>
+          <input id="invite_email" placeholder="Invitee email" />
+          <button id="btnInvite">Create Invite Token</button>
+          <div id="inviteResult"></div>
+        </div>
+
+        <div>
+          <input id="invite_token" placeholder="Invite token" />
+          <button id="btnAcceptInvite">Accept</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
